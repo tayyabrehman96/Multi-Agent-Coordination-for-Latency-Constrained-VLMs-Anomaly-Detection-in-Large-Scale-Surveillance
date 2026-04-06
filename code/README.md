@@ -6,4 +6,4 @@ These files are **verbatim copies** of the scripts at the repository root (`CVC2
 
 Preferred entrypoints: `../experiments/exp_E*.py` (they `cwd` to repo root and invoke scripts here).
 
-Metrics are written to `../csv/runs/*.csv` via [`results_io.py`](../results_io.py) (standalone) or a parent `results_io.py` (monorepo). [`_eval_bootstrap.py`](_eval_bootstrap.py) inserts the correct directory on `sys.path`.
+Metrics are written to `../csv/runs/*.csv` via [`results_io.py`](results_io.py) (`write_run_csv`).

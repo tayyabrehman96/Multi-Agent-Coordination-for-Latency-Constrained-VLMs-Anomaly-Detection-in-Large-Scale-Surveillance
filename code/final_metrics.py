@@ -8,9 +8,6 @@ from PIL import Image
 from pathlib import Path
 import time
 
-from _eval_bootstrap import prepend_eval_pythonpath
-
-prepend_eval_pythonpath(__file__)
 from results_io import write_run_csv
 from skimage.metrics import structural_similarity as calc_ssim
 from skimage.metrics import peak_signal_noise_ratio as calc_psnr

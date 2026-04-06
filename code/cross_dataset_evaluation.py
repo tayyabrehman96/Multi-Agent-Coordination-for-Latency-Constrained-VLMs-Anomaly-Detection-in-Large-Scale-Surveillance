@@ -20,9 +20,6 @@ import torch.nn as nn
 import torch.nn.functional as F
 from pathlib import Path
 
-from _eval_bootstrap import prepend_eval_pythonpath
-
-prepend_eval_pythonpath(__file__)
 from results_io import write_run_csv
 
 from typing import Dict, List, Tuple, Optional

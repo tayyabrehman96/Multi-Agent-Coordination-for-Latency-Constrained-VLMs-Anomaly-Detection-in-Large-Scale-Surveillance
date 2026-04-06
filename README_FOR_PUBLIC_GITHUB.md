@@ -29,7 +29,7 @@ The **`CVCIMP26/`** directory is the **curated evaluation bundle**: manifest tem
 |------|-------------|
 | **Cascade evaluation** | Frame-level scoring, ablation, latency, cross-dataset, scaling (`CVCIMP26/experiments/`, `CVCIMP26/code/`) |
 | **Benchmark manifests** | CSV templates for UCF-Crime, ShanghaiTech, XD-Violence (`CVCIMP26/csv/manifests/`) |
-| **Results workflow** | Scripts write metrics to `CVCIMP26/csv/runs/` with timestamps and hostname (see `results_io.py`) |
+| **Results workflow** | Scripts write metrics to `CVCIMP26/csv/runs/` with timestamps and hostname (see `CVCIMP26/code/results_io.py`) |
 | **Literature baselines** | Third-party AUC references only — `CVCIMP26/csv/reference/literature_ucf_frame_auc_baselines.csv` |
 | **Documentation** | `CVCIMP26/BENCHMARKS.md`, `MODELS_AND_STACK.md`, `GUIDELINES.md` |
 
@@ -52,14 +52,13 @@ The **`CVCIMP26/`** directory is the **curated evaluation bundle**: manifest tem
 │   ├── MODELS_AND_STACK.md
 │   ├── GUIDELINES.md
 │   ├── benchmarks/video/
-│   ├── code/                    # Evaluation script copies
+│   ├── code/                    # Evaluation scripts + results_io.py (CSV writer)
 │   ├── csv/
 │   │   ├── manifests/           # Benchmark index templates
 │   │   ├── runs/                # Generated metrics (local; may be gitignored)
 │   │   └── reference/           # Literature-only CSV
-│   ├── experiments/           # exp_E1 … exp_E6 launchers
+│   ├── experiments/             # exp_E1 … exp_E6 launchers
 │   └── requirements.txt
-├── results_io.py               # CSV writer used by evaluation scripts
 ├── generate_results.py         # Root-level eval (also under CVCIMP26/code/)
 ├── anomaly_dashboard.py        # Optional AE+YOLO GUI (Stage I+II)
 ├── template.tex                # Manuscript source (if included)

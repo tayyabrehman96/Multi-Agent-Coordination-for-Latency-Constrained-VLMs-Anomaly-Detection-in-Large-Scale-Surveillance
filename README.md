@@ -44,7 +44,7 @@ Large-scale surveillance produces **high-volume, continuous video**. Running a h
 - **E5** — **Multi-stream / scaling** benchmark.  
 - **E6** — Autoencoder **reconstruction** diagnostics.  
 
-Exact mapping to LaTeX labels and sections: [`experiments/README.md`](experiments/README.md). Deep methodology index: [`DOCUMENTATION.md`](DOCUMENTATION.md).
+Exact mapping to LaTeX labels and sections: [`experiments/README.md`](experiments/README.md). Supporting detail: [`MODELS_AND_STACK.md`](MODELS_AND_STACK.md), [`GUIDELINES.md`](GUIDELINES.md), [`BENCHMARKS.md`](BENCHMARKS.md).
 
 ### Intended audience
 
@@ -87,15 +87,14 @@ This tree is the **CVCIMP26 bundle**: manifests, experiment launchers, mirrored 
 
 | Path | Role |
 |------|------|
-| [`code/`](code/) | Evaluation scripts (`generate_results.py`, `ablation_study.py`, …) and [`code/_eval_bootstrap.py`](code/_eval_bootstrap.py) for import paths |
+| [`code/`](code/) | Evaluation scripts (`generate_results.py`, `ablation_study.py`, …) |
+| [`code/results_io.py`](code/results_io.py) | Writes provenance-aware rows to `csv/runs/` |
 | [`code/metrics.py`](code/metrics.py) | AUROC, AP, F1, ROC helpers |
 | [`experiments/`](experiments/) | One-command runners `exp_E1` … `exp_E6` (paper-aligned) |
 | [`csv/manifests/`](csv/manifests/) | Benchmark index **templates** (UCF-Crime, ShanghaiTech, XD-Violence) |
 | [`csv/runs/`](csv/runs/) | **Generated** metrics (timestamps, hostname); often gitignored locally |
 | [`csv/reference/`](csv/reference/) | **Literature-only** baseline table (not produced by our runs) |
-| [`results_io.py`](results_io.py) | Writes provenance-aware rows to `csv/runs/` |
 | [`requirements.txt`](requirements.txt) | Pinned-style dependency list with optional VLM block |
-| [`DOCUMENTATION.md`](DOCUMENTATION.md) | Full documentation index and methodology overview |
 | [`BENCHMARKS.md`](BENCHMARKS.md), [`MODELS_AND_STACK.md`](MODELS_AND_STACK.md), [`GUIDELINES.md`](GUIDELINES.md) | Datasets, model stack, operator FAQ |
 
 ---
@@ -147,7 +146,7 @@ Experiment launchers set the correct **working directory** and invoke [`code/`](
 python experiments/exp_E1_frame_level_ucf.py
 ```
 
-**Inside a monorepo** where this folder is named `CVCIMP26/` next to a parent `results_io.py` (e.g. full **CVC26** tree):
+**Inside a monorepo** where this folder is named `CVCIMP26/` under a parent project root (e.g. full **CVC26** tree):
 
 ```text
 python CVCIMP26/experiments/exp_E1_frame_level_ucf.py
@@ -178,11 +177,10 @@ Each run writes CSV rows with **`generated_utc`** (UTC ISO) and **`hostname`**, 
 
 | Document | Contents |
 |----------|----------|
-| [`DOCUMENTATION.md`](DOCUMENTATION.md) | Master index, reproducibility checklist, troubleshooting |
 | [`GUIDELINES.md`](GUIDELINES.md) | Architecture → data → CSV; dashboard vs experiments |
 | [`MODELS_AND_STACK.md`](MODELS_AND_STACK.md) | Stages I–III; what is fully run vs simulated in places |
 | [`BENCHMARKS.md`](BENCHMARKS.md) | Dataset statistics and official links |
-| [`GITHUB_UPLOAD_STEP_BY_STEP.md`](GITHUB_UPLOAD_STEP_BY_STEP.md) | Git remote, `.gitignore`, push checklist |
+| [`experiments/README.md`](experiments/README.md) | E1–E6 ↔ paper / LaTeX labels |
 
 ---
 

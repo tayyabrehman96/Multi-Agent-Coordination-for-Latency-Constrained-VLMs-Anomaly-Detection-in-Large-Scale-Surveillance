@@ -11,7 +11,7 @@ Files in this directory are **overwritten** when you run the corresponding evalu
 | `scaling_streams.csv` | `multi_agent_benchmark.py` / `exp_E5_multiagent_scaling.py` |
 | `ae_reconstruction_metrics.csv` | `final_metrics.py` / `exp_E6_ae_training_metrics.py` |
 
-Implementation: `results_io.py` at the repository root (`write_run_csv`).
+Implementation: [`code/results_io.py`](../../code/results_io.py) (`write_run_csv`).
 
 See also **[`../../GUIDELINES.md`](../../GUIDELINES.md)** (how these CSVs differ from `anomaly_dashboard.py` exports and from local video manifests).
 

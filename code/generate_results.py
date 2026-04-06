@@ -11,9 +11,6 @@ from pathlib import Path
 import sys
 import time
 
-from _eval_bootstrap import prepend_eval_pythonpath
-
-prepend_eval_pythonpath(__file__)
 from results_io import write_run_csv
 from metrics import evaluate_anomaly_detection
 

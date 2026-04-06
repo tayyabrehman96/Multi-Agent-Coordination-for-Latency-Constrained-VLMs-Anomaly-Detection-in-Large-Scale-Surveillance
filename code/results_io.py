@@ -1,9 +1,4 @@
-"""Write machine-generated evaluation CSVs under csv/runs/.
-
-Works in two layouts:
-- **Monorepo:** ``results_io.py`` next to ``CVCIMP26/`` (e.g. CVC26 root); bundle is ``CVCIMP26/``.
-- **Standalone:** ``results_io.py`` at the bundle root (same folder as ``code/`` and ``csv/``).
-"""
+"""Write machine-generated evaluation CSVs under ``../csv/runs/`` relative to the bundle root."""
 
 from __future__ import annotations
 

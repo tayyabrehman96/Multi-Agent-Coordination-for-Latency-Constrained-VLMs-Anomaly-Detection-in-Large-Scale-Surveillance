@@ -12,12 +12,11 @@ def repo_root() -> Path:
     """Directory used as ``cwd`` when running ``code/*.py`` (holds ``Test/``, ``*.pth`` when applicable)."""
     b = bundle_root()
     parent = b.parent
-    if (parent / "results_io.py").is_file():
-        try:
-            if (parent / "CVCIMP26").resolve() == b.resolve():
-                return parent
-        except OSError:
-            pass
+    try:
+        if (parent / "CVCIMP26").resolve() == b.resolve():
+            return parent
+    except OSError:
+        pass
     return b
 
 
