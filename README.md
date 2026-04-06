@@ -10,6 +10,28 @@ This repository is the **official evaluation and reproducibility bundle** for re
 
 ---
 
+## Project overview (figures)
+
+### Cascaded multi-agent pipeline and dual-stage perception
+
+The system is built around **progressive perception**: inexpensive models run first, and **early exit** avoids invoking heavier models on “easy” frames. The **Dual-Stage Perception Module** (Stages I–II) combines a **reconstruction gate (convolutional autoencoder)** with **YOLOv8-nano object screening**. Frames that remain ambiguous after these stages are eligible for **Stage III semantic reasoning** with a **vision–language model (LLaVA-Next–class)**, using **embedding + prototype matching** and a **cosine-similarity threshold** \(\tau_c\) (with **abstention** when confidence is low). **Event-driven** and **cyclical agents** coordinate ingestion from multiple cameras over a **Pub/Sub broker (Redis)** in the full deployment narrative; this repository emphasizes **offline evaluation** and reproducible metric CSVs.
+
+![Cascaded multi-agent anomaly detection pipeline (dual-stage perception through VLM and decision layer)](docs/images/cascade_multi_agent_pipeline.png)
+
+### Latency and frame routing
+
+Because the VLM is orders of magnitude slower than the AE and YOLO stages, **latency-constrained coordination** is central: most traffic should **exit early** at Stage I or II. Representative profiling illustrates **per-stage latency** (note the log scale for milliseconds) and the **fraction of frames** routed to each stage—only a minority should reach the VLM under a tuned policy.
+
+![Per-stage latency comparison and frame routing / early-exit distribution](docs/images/latency_and_routing.png)
+
+### Operator dashboard (Stages I–II)
+
+The **Combined Anomaly Detection Dashboard** is an optional operator-facing tool (typically shipped alongside this bundle in a larger monorepo) for browsing large frame corpora. It surfaces **Person (YOLO)** and **Anomaly (Autoencoder)** events with **reconstruction error**, duration in frames, and source paths—suitable for audits and CSV export. It does **not** replace the paper’s **`csv/runs/`** experiment outputs; see [`GUIDELINES.md`](GUIDELINES.md).
+
+![Combined anomaly detection dashboard (example run on large frame set)](docs/images/operator_dashboard.png)
+
+---
+
 ## Project description (overview)
 
 **CVCIMP26** is a **research-grade evaluation bundle** for *Multi-Agent Coordination for Latency-Constrained VLMs: Anomaly Detection in Large-Scale Surveillance*. It packages runnable Python tooling to reproduce and extend the **quantitative experiments** associated with the paper: frame-level detection metrics, cascade ablations, latency accounting, cross-dataset transfer characterization, and multi-stream scaling stress tests.
