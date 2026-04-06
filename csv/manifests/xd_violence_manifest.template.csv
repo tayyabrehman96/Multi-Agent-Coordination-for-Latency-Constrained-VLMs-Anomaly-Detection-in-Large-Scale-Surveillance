@@ -1,0 +1,4 @@
+row_id,dataset_key,split,video_id,relative_path,category,ground_truth_binary,annotation_source,notes
+1,xd_violence,test,EXAMPLE_000001,RGBVideos/violence_clip_001.mp4,violence,1,video_level_or_frame,Replace with paths from official XD-Violence RGB split
+2,xd_violence,test,EXAMPLE_000002,RGBVideos/normal_clip_002.mp4,normal,0,video_level_or_frame,
+3,xd_violence,train,EXAMPLE_train,RGBVideos/,mixed,na,official_split,Use official train list; weak labels per dataset paper

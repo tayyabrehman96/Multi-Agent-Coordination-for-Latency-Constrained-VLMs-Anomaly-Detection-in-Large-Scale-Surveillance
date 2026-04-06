@@ -1,0 +1,4 @@
+row_id,dataset_key,split,video_id,relative_path,category,ground_truth_binary,annotation_source,notes
+1,shanghaitech,test,01_0014,testing/frames/01_0014/,scene_01,1,frame_masks_npy,ground_truth_binary is video-level summary; per-frame labels in test_frame_mask/*.npy
+2,shanghaitech,test,01_0001,testing/frames/01_0001/,scene_01,0,frame_masks_npy,Example normal/testing clip — verify against official split
+3,shanghaitech,train,training_placeholder,training/videos/,normal_only,0,video_level,Train AE on normal scenes per benchmark protocol

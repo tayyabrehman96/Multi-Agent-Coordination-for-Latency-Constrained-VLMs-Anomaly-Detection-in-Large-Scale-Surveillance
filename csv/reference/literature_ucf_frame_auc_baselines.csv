@@ -1,0 +1,6 @@
+method,auc_pct,latency_note,value_kind,source
+C3D + MIL,75.41,approx_67_ms_per_paper_table,literature_reported,Sultani et al. CVPR 2018
+RTFM,84.30,approx_40_ms,literature_reported,Tian et al. CVPR 2021
+VadCLIP,88.02,gt_1s_frame_class_VLM,literature_reported,Wu et al. CVPR 2024 VadCLIP
+ProDisc-VAD,87.31,approx_25_ms,literature_reported,Zhu et al. 2025 ProDisc-VAD
+Ex-VAD,86.92,gt_1s_frame_class_VLM,literature_reported,Huang et al. 2024 Ex-VAD

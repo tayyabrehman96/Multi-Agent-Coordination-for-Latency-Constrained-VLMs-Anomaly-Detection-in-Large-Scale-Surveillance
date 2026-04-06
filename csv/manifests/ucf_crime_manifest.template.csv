@@ -1,0 +1,4 @@
+row_id,dataset_key,split,video_id,relative_path,category,ground_truth_binary,annotation_source,notes
+1,ucf_crime,test,EXAMPLE_Arrest_001,Anomaly-Videos-Part-1/Arrest/Arrest001_x264.mp4,Arrest,1,temporal_annotations,Replace with paths under your DATA_ROOT; see ucf_crime_loader.py
+2,ucf_crime,test,EXAMPLE_Normal_001,Normal_Videos_for_Event_Recognition/Normal_Videos_001_x264.mp4,normal,0,video_level_normal,
+3,ucf_crime,train,EXAMPLE_Train_Normal,Normal_Videos_for_Event_Recognition/Normal_Videos_event_training_set_x264.mp4,normal,0,video_level_normal,AE training: normal frames only
